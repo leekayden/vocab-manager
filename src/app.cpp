@@ -341,6 +341,23 @@ void ShowDefinitions() {
 		return;
 	}
 
+	std::wstring langName;
+	for (const ApiLanguage& l : g_languages) {
+		if (l.id == w->languageId) {
+			langName = l.name;
+			break;
+		}
+	}
+	if (!langName.empty() && _wcsicmp(langName.c_str(), L"English") != 0 &&
+		_wcsicmp(langName.c_str(), L"en") != 0) {
+		MessageBoxW(g_hMain,
+					(L"Dictionary definitions are currently only supported for English words.\n\n"
+					 L"Selected word language: " + langName)
+						.c_str(),
+					L"Unsupported Language", MB_OK | MB_ICONINFORMATION);
+		return;
+	}
+
 	std::vector<std::wstring> defs;
 	{
 		BusyCursor busy;
@@ -637,7 +654,7 @@ void LayoutControls() {
 
 	// Row 2: Word entry / edit form spanning the full width.
 	int row2Y = row1Y + rowH + pad;
-	int wordLblW = S(40);
+	int wordLblW = searchLblW;
 	int meaningLblW = S(58);
 	int langLblW = S(64);
 	int typeLblW = S(36);
