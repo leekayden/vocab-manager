@@ -22,13 +22,18 @@ if errorlevel 1 (
 
 if not exist build mkdir build
 
-rc /nologo /fo build\resource.res src\vocabmanager.rc
+set "VER_DEFS="
+if defined APP_VERSION_MAJOR if defined APP_VERSION_MINOR if defined APP_VERSION_PATCH (
+    set "VER_DEFS=/DAPP_VERSION_MAJOR=%APP_VERSION_MAJOR% /DAPP_VERSION_MINOR=%APP_VERSION_MINOR% /DAPP_VERSION_PATCH=%APP_VERSION_PATCH%"
+)
+
+rc /nologo %VER_DEFS% /fo build\resource.res src\vocabmanager.rc
 if errorlevel 1 exit /b 1
 
 set "OUT_EXE=%~1"
 if not defined OUT_EXE set "OUT_EXE=VocabManager.exe"
 
-cl /nologo /std:c++17 /utf-8 /W3 /EHsc /O2 /DUNICODE /D_UNICODE /DNOMINMAX /DWIN32_LEAN_AND_MEAN ^
+cl /nologo /std:c++17 /utf-8 /W3 /EHsc /O2 /DUNICODE /D_UNICODE /DNOMINMAX /DWIN32_LEAN_AND_MEAN %VER_DEFS% ^
     /Fo"build/" src\main.cpp src\app.cpp src\api.cpp src\config.cpp src\exports.cpp src\json.cpp src\updater.cpp ^
     build\resource.res ^
     /link /SUBSYSTEM:WINDOWS /OUT:"%OUT_EXE%" ^
