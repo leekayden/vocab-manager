@@ -3,3 +3,7 @@ venv/
 build/
 dist/
 license.rtf
+*.obj
+*.exe
+*.res
+*.log

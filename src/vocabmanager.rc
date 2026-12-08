@@ -1,0 +1,36 @@
+#include <windows.h>
+#include "resource.h"
+#include "version.h"
+
+IDI_APPICON ICON "..\\icon.ico"
+
+CREATEPROCESS_MANIFEST_RESOURCE_ID RT_MANIFEST "app.manifest"
+
+VS_VERSION_INFO VERSIONINFO
+FILEVERSION APP_VERSION_MAJOR, APP_VERSION_MINOR, APP_VERSION_PATCH, 0
+PRODUCTVERSION APP_VERSION_MAJOR, APP_VERSION_MINOR, APP_VERSION_PATCH, 0
+FILEFLAGSMASK 0x3fL
+FILEFLAGS 0x0L
+FILEOS VOS_NT_WINDOWS32
+FILETYPE VFT_APP
+FILESUBTYPE 0x0L
+BEGIN
+    BLOCK "StringFileInfo"
+    BEGIN
+        BLOCK "040904b0"
+        BEGIN
+            VALUE "CompanyName", "Kayden Lee"
+            VALUE "FileDescription", "Vocabulary Manager for znotes"
+            VALUE "FileVersion", APP_VERSION_STR ".0"
+            VALUE "InternalName", "VocabManager"
+            VALUE "LegalCopyright", "Copyright (C) 2024 Kayden Lee"
+            VALUE "OriginalFilename", "VocabManager.exe"
+            VALUE "ProductName", "Vocabulary Manager"
+            VALUE "ProductVersion", APP_VERSION_STR
+        END
+    END
+    BLOCK "VarFileInfo"
+    BEGIN
+        VALUE "Translation", 0x409, 1200
+    END
+END
